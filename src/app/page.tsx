@@ -4,6 +4,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 
 const SignupModal = dynamic(() => import("@/components/SignupModal"), { ssr: false });
+const SwipeCards = dynamic(() => import("@/components/SwipeCards"), { ssr: false });
 
 export default function Home() {
   const [showModal, setShowModal] = useState(false);
@@ -51,40 +52,7 @@ export default function Home() {
 
         {/* ── SWIPE CARD DEMO ── */}
         <section className="swipe-card-stack flex flex-col gap-8">
-          <div className="relative h-[500px] w-full">
-            {/* Top card */}
-            <div className="absolute inset-0 bg-white rounded-[32px] overflow-hidden card-shadow border border-[#e5e2e1] flex flex-col">
-              <div className="relative h-4/5">
-                <Image
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB5MhewtML-nYTKFDITbErigvFre9v8jqxak0Lsod26aYLggrmfaWbS31_eSTbVBRCt32JeAhhYtO9dvrzqTlfOS6UzEPGPGreCTAeGLARFhmIV3hRHCxqVyZxi7S8TAugvXORJfU-5aQ2B-NOPgls5g7XRFBbB1ey7KBqfEBogbr38atDZK8iKO-jgb9d44OVLQRVcNJPgQrDtsiqWMipgxzNvXJyZQNC0iYw0Den7yCJmmyI2cJP5SJ6QN2NUJaW8224e1aD8iQo"
-                  alt="Modern interior of a bustling Indian restaurant"
-                  fill
-                  className="object-cover"
-                  unoptimized
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-6 text-white">
-                  <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }} className="text-[28px] leading-[34px] font-bold tracking-[-0.01em]">
-                    Rafeek&apos;s Authentic
-                  </h3>
-                  <div className="flex items-center gap-2">
-                    <span className="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-medium">North Indian</span>
-                    <span className="text-xs opacity-80">• 0.8 km away</span>
-                  </div>
-                </div>
-              </div>
-              <div className="p-6 flex items-center justify-between">
-                <button className="w-14 h-14 rounded-full bg-[#e5e2e1] border border-[#e5e2e1] flex items-center justify-center text-[#ba1a1a] hover:scale-110 transition-transform">
-                  <span className="material-symbols-outlined text-3xl">close</span>
-                </button>
-                <button className="w-14 h-14 rounded-full bg-[#e5e2e1] border border-[#e5e2e1] flex items-center justify-center text-[#006a35] hover:scale-110 transition-transform">
-                  <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
-                </button>
-              </div>
-            </div>
-            {/* Card peek behind */}
-            <div className="absolute inset-0 -z-10 translate-y-4 scale-95 opacity-50 bg-white rounded-[32px] card-shadow border border-[#e5e2e1]" />
-          </div>
+          <SwipeCards />
 
           {/* Feature pills */}
           <div className="grid grid-cols-1 gap-4">
@@ -186,7 +154,6 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-6">
             <a href="#" className="text-zinc-500 hover:text-orange-500 transition-colors hover:underline decoration-orange-500 underline-offset-4">Privacy Policy</a>
             <a href="#" className="text-zinc-500 hover:text-orange-500 transition-colors hover:underline decoration-orange-500 underline-offset-4">Terms of Service</a>
-            <a href="https://reddit.com/r/where2eat" className="text-orange-600 font-semibold hover:underline decoration-orange-500 underline-offset-4">Reddit Community</a>
             <a href="#" className="text-zinc-500 hover:text-orange-500 transition-colors hover:underline decoration-orange-500 underline-offset-4">Contact</a>
           </div>
         </div>
